@@ -46,10 +46,10 @@ func main() {
 	mux.HandleFunc("/readyz", api.readyz)
 	mux.HandleFunc("/api/tasks", api.tasks)
 	mux.HandleFunc("/api/tasks/", api.taskByID)
-
+    mux.Handle("/metrics", metricsHandler())
 	server := &http.Server{
 		Addr:              ":" + port,
-		Handler:           logging(mux),
+		Handler:           logging(metricsMiddleware(mux)),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      15 * time.Second,
